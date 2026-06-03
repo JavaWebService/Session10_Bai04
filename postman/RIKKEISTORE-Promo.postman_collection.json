@@ -1,0 +1,228 @@
+{
+  "info": {
+    "name": "RIKKEISTORE - Promo Global Exception",
+    "description": "Postman collection test Bài tập tổng hợp 4: Global Exception & Multi-Profile Logging",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Promo - Valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"NEW20\",\n  \"discountPercent\": 20,\n  \"isActive\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/promo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "promo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Promo - Invalid Discount 150",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"BAD150\",\n  \"discountPercent\": 150,\n  \"isActive\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/promo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "promo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Order - Helper Test API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"totalAmount\": 800000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Apply Promo - SALE10 Valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 1,\n  \"promoCode\": \"SALE10\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/promo/apply",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "promo",
+            "apply"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Apply Promo - OFF50 Inactive",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 1,\n  \"promoCode\": \"OFF50\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/promo/apply",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "promo",
+            "apply"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Apply Promo - EXPIRED Simulated BusinessException",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 1,\n  \"promoCode\": \"EXPIRED\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/promo/apply",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "promo",
+            "apply"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Apply Promo - CRASH Simulated NullPointerException",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 1,\n  \"promoCode\": \"CRASH\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/promo/apply",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "promo",
+            "apply"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Apply Promo - Code Not Found",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 1,\n  \"promoCode\": \"NOTFOUND\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/promo/apply",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "promo",
+            "apply"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
